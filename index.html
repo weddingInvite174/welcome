@@ -3,183 +3,111 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Golden Moments – Invitation</title>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400;1,600&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<title>Armanika & Mohit – Wedding Invitation</title>
+<meta name="claude:search" content="A wedding invitation for Armanika and Mohit with an envelope-style cover, countdown, family details, event schedule, venues and RSVP phone buttons, in blush and gold.">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400;1,600&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
 <style>
-:root{
-  --bg:#fffdf9; --paper:rgba(255,255,255,.88); --ink:#493b31; --soft:#806d5c;
-  --gold:#b8862b; --gold2:#e9c66f; --rose:#e7b7aa; --line:#eadfc9;
-}
-*{box-sizing:border-box}
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--bg:#fff;--bg2:#fde8ec;--card:rgba(255,255,255,.82);--ink:#5e3440;--soft:#8c6a72;--gold:#a87820;--line:#ecd9b8;color-scheme:light}
+*,*::before,*::after{box-sizing:inherit}
 html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:"Jost",sans-serif;font-weight:300;line-height:1.7;overflow-x:hidden}
-.serif{font-family:"Cormorant Garamond",Georgia,serif}
-.gold{background:linear-gradient(100deg,#a87925,#e9c66f 42%,#a87925 75%,#e9c66f);-webkit-background-clip:text;background-clip:text;color:transparent}
-.blobs{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0}
-.blob{position:absolute;border-radius:50%;filter:blur(30px);opacity:.28}
-.blob.one{width:40vw;height:40vw;background:#f4d7c7;top:-15vw;right:-10vw}
-.blob.two{width:45vw;height:45vw;background:#ead7a7;bottom:-18vw;left:-12vw}
-#cover{position:fixed;inset:0;z-index:10;display:grid;place-items:center;text-align:center;padding:2rem;background:radial-gradient(circle at 90% 10%,#f6e6cb,transparent 38%),radial-gradient(circle at 10% 90%,#f5e0d7,transparent 40%),#fffdf9;transition:transform 1s ease,opacity .8s ease}
-#cover.open{transform:translateY(-105%);opacity:0;pointer-events:none}
-.cover-in{max-width:32rem}
-.cover-in p{letter-spacing:.14em;text-transform:uppercase;color:var(--soft);font-size:.8rem}
-.cover-in h1{font-size:clamp(3rem,10vw,5.5rem);font-weight:400;font-style:italic;margin:.2rem 0 1.5rem}
-.seal{width:118px;height:118px;border-radius:50%;border:1px solid #f5e6c6;background:radial-gradient(circle at 30% 25%,#f4d98e,#b8862b 70%);color:#fff;font:italic 2.2rem "Cormorant Garamond",serif;cursor:pointer;box-shadow:0 10px 30px #b8862b44,inset 0 0 0 5px #ffffff40}
-.hint{display:block;margin-top:1rem;color:var(--soft);font-size:.9rem}
-main{position:relative;z-index:1;max-width:850px;margin:auto;padding:2rem 1.2rem 3.5rem}
-.hero{text-align:center;padding:2.5rem 1rem 1.2rem}
-.eyebrow{letter-spacing:.2em;text-transform:uppercase;color:var(--soft);font-size:.78rem}
-.names{font-size:clamp(3.5rem,12vw,6rem);line-height:1.05;font-weight:400;font-style:italic;margin:.2rem 0}
-.subtitle{font-size:1.05rem;color:var(--soft);letter-spacing:.08em}
-.orn{display:block;width:min(300px,75%);height:18px;margin:1.4rem auto}
-.address{font-size:1.2rem;font-weight:500;margin:.4rem auto 0}
-.address-label{letter-spacing:.12em;font-size:.85rem;font-weight:600}
-.event-list{margin:1.8rem auto;max-width:720px}
-.event{padding:1.35rem 1.5rem;margin:1rem 0;background:var(--paper);border:1px solid var(--line);border-radius:22px 22px 70px 22px;box-shadow:0 12px 30px -24px #8b642c80;text-align:center}
-.event:nth-child(even){border-radius:22px 70px 22px 22px}
-.event-date{font-family:"Cormorant Garamond",serif;font-size:1.65rem;font-weight:600;margin:0;color:var(--ink)}
-.event-name{font-size:1.25rem;font-weight:600;margin:.15rem 0 0}
-.event-time{font-size:1.05rem;color:var(--gold);font-weight:500;margin:0}
-.event-note{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:1.25rem;margin:.1rem 0 0}
-.bottom-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.2rem;margin:2.5rem 0 1rem}
-.info{padding:1.4rem 1.5rem;background:var(--paper);border:1px solid var(--line);border-radius:22px}
-.info h2{font:italic 600 1.7rem "Cormorant Garamond",serif;margin:0 0 .35rem;color:var(--gold)}
-.info p{margin:.1rem 0;font-weight:500}
-.phone{font-variant-numeric:tabular-nums;letter-spacing:.02em}
-.special{text-align:center;margin:2.3rem auto 0;max-width:650px}
-.special h2{font:italic 600 1.8rem "Cormorant Garamond",serif;color:var(--gold);margin:0 0 .4rem}
-.special p{font:italic 600 1.45rem "Cormorant Garamond",serif;margin:0;line-height:1.35}
-footer{text-align:center;color:var(--soft);margin-top:2rem;font-size:.85rem;letter-spacing:.08em}
-@media(max-width:600px){main{padding:1rem .9rem 2.5rem}.hero{padding-top:1.5rem}.bottom-grid{grid-template-columns:1fr}.event{padding:1.1rem .8rem}.event-date{font-size:1.45rem}}
-@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
-@media print{#cover{display:none}.blobs{display:none}body{background:white}}
-
-.wedding-invite{position:relative;text-align:center;margin:1rem auto 2rem;padding:2rem clamp(1rem,4vw,2.2rem);background:var(--paper);border:1px solid var(--line);border-radius:26px;box-shadow:0 16px 36px -28px #8b642c80}
-.wedding-title{font:italic 400 clamp(3rem,10vw,5rem) "Cormorant Garamond",serif;margin:.1rem 0 .4rem}
-.invocation-row{display:flex;justify-content:space-between;gap:1rem;text-align:left;font-weight:600;font-size:1.02rem}
-.invocation-row span:last-child{text-align:right}
-.ganesh{font-size:2.5rem;line-height:1.1;margin:.7rem 0 .2rem}
-.mantra{font-family:Georgia,serif;font-weight:600;line-height:1.55}
-.grandparents{margin:1rem 0;font-weight:500}
-.couple-intro{margin:1.2rem auto .4rem;max-width:700px;font-weight:500}
-.person-name{font:italic 600 clamp(2.5rem,8vw,4rem) "Cormorant Garamond",serif;line-height:1.05;margin:.15rem 0;color:var(--gold)}
-.parent-line{font-weight:500;margin:.15rem 0}
-.with-word{font:600 1.35rem "Cormorant Garamond",serif;margin:.2rem}
-.barat{font:italic 600 clamp(2rem,6vw,3.2rem) "Cormorant Garamond",serif;margin:1rem 0 .1rem}
-.wedding-date{font-weight:600;font-size:1.1rem}
-.wedding-venue{font:italic 600 clamp(1.8rem,6vw,2.8rem) "Cormorant Garamond",serif;color:var(--gold);margin:.1rem 0}
-.wedding-address{font-size:1.1rem;font-weight:500;margin:.1rem 0}
-@media(max-width:560px){.invocation-row{font-size:.88rem}.wedding-invite{padding:1.4rem .8rem}}
-
+body{margin:0;background:radial-gradient(60vmax 50vmax at 100% 0,#f9c9d4aa,transparent 70%),radial-gradient(55vmax 55vmax at 0 45%,#f3dc9777,transparent 70%),radial-gradient(50vmax 50vmax at 100% 100%,#f6b7c666,transparent 70%),var(--bg);color:var(--ink);font:300 1rem/1.7 "Jost",system-ui,sans-serif;text-align:center}
+h1,h2,.serif{font-family:"Cormorant Garamond",Georgia,serif;line-height:1.2}
+h2{font-size:2rem;margin:0 0 .4rem}
+.gold{color:var(--gold)}
+#cover{position:fixed;inset:0;z-index:20;display:grid;place-content:center;justify-items:center;padding:2rem;background:radial-gradient(40vmax 40vmax at 92% 6%,#f9c9d4,transparent 70%),radial-gradient(46vmax 46vmax at 4% 96%,#f0d58a,transparent 70%),#fff;transition:transform 1.1s cubic-bezier(.7,0,.2,1),opacity .9s}
+#cover.open{transform:translateY(-100%);opacity:0;visibility:hidden;transition:transform 1.1s,opacity .9s,visibility 0s 1.1s}
+#cover h1{font-size:clamp(2.4rem,9vw,4rem);font-style:italic;font-weight:400;margin:.2rem 0 2rem}
+.seal{width:132px;height:132px;border-radius:50%;border:0;cursor:pointer;color:#fff7e3;background:radial-gradient(circle at 32% 28%,#f3d58a,#c99a3b 55%,#9a6f1e);box-shadow:0 10px 30px #96641e59;font:italic 2.2rem "Cormorant Garamond",serif}
+a:focus-visible,button:focus-visible{outline:3px solid #e29aaa;outline-offset:4px}
+main{max-width:44rem;margin:auto;padding:2.5rem 1.25rem 4rem}
+.names{font-size:clamp(3.2rem,14vw,6rem);font-weight:400;font-style:italic;margin:.6rem 0 .2rem}
+.names span{display:block;font-size:.4em;color:#d9788e}
+.card{background:var(--card);border:1px solid var(--line);border-radius:28px 28px 90px 28px;padding:2rem 1.4rem;margin:1.6rem 0;box-shadow:0 18px 40px -26px #b8862b80}
+.card:nth-of-type(even){border-radius:28px 90px 28px 28px}
+.card p{margin:.4rem 0}
+.big{font-size:1.5rem;font-weight:600}
+.dot{display:inline-block;width:18px;height:18px;border-radius:50%;vertical-align:middle;border:1px solid var(--line)}
+.count{display:flex;justify-content:center;gap:.6rem;margin-top:1.4rem}
+.count div{flex:0 1 5rem;padding:.8rem .2rem;background:var(--card);border:1px solid var(--line);border-radius:999px 999px 14px 14px;font-size:.8rem}
+.count b{display:block;font:600 1.9rem/1.1 "Cormorant Garamond",serif;color:var(--gold)}
+ul{list-style:none;padding:0;margin:1rem 0 0}
+li{padding:.8rem 0;border-top:1px solid var(--line)}
+li strong{display:block;font:600 1.4rem "Cormorant Garamond",serif}
+.btns{display:flex;gap:.7rem;justify-content:center;flex-wrap:wrap;margin-top:1.2rem}
+.btn{padding:.7rem 1.4rem;border-radius:999px;text-decoration:none;font-weight:500;border:1px solid var(--gold);color:var(--ink);background:#fff}
+.btn.main{background:linear-gradient(120deg,#c99a3b,#e9c66f);color:#3b2410;border-color:transparent}
+@media print{#cover{display:none}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
 <body>
-<div class="blobs" aria-hidden="true"><i class="blob one"></i><i class="blob two"></i></div>
-
-<section id="cover" aria-label="Invitation cover">
-  <div class="cover-in">
-    <p>With the blessings of our families</p>
-    <h1 class="serif gold">Golden Moments</h1>
-    <button class="seal" id="openBtn" aria-label="Open the invitation">ॐ</button>
-    <span class="hint">Tap to open the invitation</span>
-  </div>
+<section id="cover" aria-label="Invitation envelope">
+  <p>Wedding invitation</p>
+  <h1 class="gold">Armanika &amp; Mohit</h1>
+  <button class="seal" id="openBtn" aria-label="Open the invitation">A&amp;M</button>
+  <p>Tap the seal to open</p>
 </section>
 
 <main>
-
-  <section class="wedding-invite" aria-label="Wedding invitation">
-    <h2 class="wedding-title gold">Wedding</h2>
-    <div class="invocation-row">
-      <span>Jai Mata Di<br>Jai Mata Mal Ji</span>
-      <span>Jai Baba Kaliveer Ji<br>Jai Pehad Devta Ji</span>
-    </div>
-    <div class="ganesh" aria-hidden="true">ॐ गणेशाय नमः</div>
-    <p class="mantra">ॐ श्री गणेशाय नमः<br>वक्रतुण्ड महाकाय सूर्यकोटि समप्रभः।<br>निर्विघ्नं कुरु मे देव सर्वकार्येषु सर्वदा॥</p>
-    <p class="grandparents">With the blessings of grandparents<br>
-      Late Smt. Pushpa Devi &amp; Late Sh. Bal Krishan (Dadi &amp; Dadu)<br>
-      Smt. Shiv Kumari &amp; Sh. Girdhari Lal (Nani &amp; Nanu)
-    </p>
-    <p class="couple-intro">Smt. Kundan &amp; Sh. Shruti Sagar<br>solicit your gracious presence to shower the petals of love &amp; blessings on the auspicious occasion of the marriage ceremony of their loving niece</p>
-    <h3 class="person-name">Armanika</h3>
-    <p class="parent-line">(D/o Smt. Neelam &amp; Sh. Prem Sagar)</p>
-    <p class="with-word">with</p>
-    <h3 class="person-name">Mohit</h3>
-    <p class="parent-line">(S/o Smt. Kanchan &amp; Sh. Rajinder Kumar)</p>
-    <p class="barat">at Reception of Barat</p>
-    <p class="wedding-date">on Saturday, 23rd January, 2027 at 8 p.m.</p>
-    <p class="wedding-venue">at Ramada by Wyndham</p>
-    <p class="wedding-address">Railway Road, Katra</p>
-  </section>
-
-  <header class="hero">
-    <p class="eyebrow">Family celebrations &amp; wedding invitation</p>
-    <h1 class="names serif gold">Golden Moments</h1>
-    <p class="address-label">AT OUR RESIDENCE</p>
-    <p class="address">Ward No. 5, Near Forest Office, Katra</p>
-    <svg class="orn" viewBox="0 0 300 18" aria-hidden="true">
-      <path d="M0 9h112M188 9h112" stroke="#b8862b" stroke-width="1.4"/>
-      <circle cx="132" cy="9" r="3" fill="#b8862b"/><circle cx="143" cy="9" r="4" fill="#d9ad55"/>
-      <circle cx="150" cy="9" r="6" fill="#b8862b"/><circle cx="157" cy="9" r="4" fill="#d9ad55"/><circle cx="168" cy="9" r="3" fill="#b8862b"/>
-    </svg>
+  <header>
+    <p lang="sa" class="big">ॐ श्री गणेशाय नमः</p>
+    <p lang="sa">वक्रतुण्ड महाकाय सूर्यकोटि समप्रभः।<br>निर्विघ्नं कुरु मे देव सर्वकार्येषु सर्वदा॥</p>
+    <p>Jai Mata Di, Jai Mata Mal Ji<br>Jai Baba Kaliveer Ji, Jai Pehad Devta Ji</p>
+    <p>With the blessings of grandparents<br>Late Smt. Pushpa Devi &amp; Late Sh. Bal Krishan (Dadi &amp; Dadu)<br>Smt. Shiv Kumari &amp; Sh. Girdhari Lal (Nani &amp; Nanu)</p>
+    <p class="serif big gold">Smt. Kundan &amp; Sh. Shruti Sagar</p>
+    <p>solicit your gracious presence to shower the petals of love &amp; blessings on the auspicious occasion of the marriage ceremony of their loving niece</p>
+    <h1 class="names gold">Armanika<span>with</span>Mohit</h1>
+    <p>Armanika, D/o Smt. Neelam &amp; Sh. Prem Sagar<br>Mohit, S/o Smt. Kanchan &amp; Sh. Rajinder Kumar</p>
   </header>
 
-  <section class="event-list" aria-label="Wedding celebrations">
-    <article class="event">
-      <p class="event-date">Sunday, 17th January, 2027</p>
-      <p class="event-name">Satsang</p>
-      <p class="event-time">4 p.m. to 8 p.m.</p>
-      <p class="event-note">(followed by Dinner)</p>
-    </article>
-    <article class="event">
-      <p class="event-date">Wednesday, 20th January, 2027</p>
-      <p class="event-name">Mehandi</p>
-      <p class="event-time">6 p.m.</p>
-    </article>
-    <article class="event">
-      <p class="event-date">Saturday, 23rd January, 2027</p>
-      <p class="event-name">Saant</p>
-      <p class="event-time">10 a.m.</p>
-    </article>
-    <article class="event">
-      <p class="event-date">Sunday, 24th January, 2027</p>
-      <p class="event-name">Doli</p>
-      <p class="event-time">6 a.m.</p>
-    </article>
-  </section>
-
-  <section class="bottom-grid">
-    <div class="info">
-      <h2>R.S.V.P.</h2>
-      <p>Smt. Vijay Lakshmi &amp; Sh. Ravinder Kumar</p>
-      <p>Smt. Urvashi &amp; Sh. Vidya Sagar</p>
-      <p class="phone">Mob.: 97966-39475</p>
-      <p class="phone">94199-76940</p>
-      <p class="phone">95417-46008</p>
+  <section class="card">
+    <h2>Reception of Barat</h2>
+    <p class="big gold serif">Saturday, 23 January 2027, 8 p.m.</p>
+    <p><b>Ramada by Wyndham</b><br>Railway Road, Katra</p>
+    <div class="count">
+      <div><b id="d">--</b>days</div><div><b id="h">--</b>hours</div><div><b id="m">--</b>minutes</div><div><b id="s">--</b>seconds</div>
     </div>
-    <div class="info">
-      <h2>With Compliments From :-</h2>
-      <p>Nanke &amp; Dadke</p>
+    <div class="btns">
+      <a class="btn main" href="https://www.google.com/maps/search/?api=1&query=Ramada+by+Wyndham+Railway+Road+Katra" target="_blank" rel="noopener">Directions to Ramada</a>
     </div>
   </section>
 
-  <section class="special">
-    <h2>Special Invitation From</h2>
-    <p>Satvat, Sushil, Sanidhya, Gourav,<br>Aditya, Achintya &amp; Shivam</p>
+  <section class="card">
+    <h2>Golden Moments</h2>
+    <p>At our residence<br>Ward No. 5, Near Forest Office, Katra</p>
+    <ul>
+      <li><strong>Satsang</strong>Sunday, 17 January, 4 p.m. to 8 p.m.<br>followed by dinner</li>
+      <li><strong>Mehandi</strong>Wednesday, 20 January, 6 p.m.<br>Dress code: magenta for women <i class="dot" style="background:#c2187a"></i><br>green for men <i class="dot" style="background:#2e8b57"></i></li>
+      <li><strong>Haldi</strong>Thursday, 21 January, 3 p.m.<br>Dress code: shades of yellow <i class="dot" style="background:#ffe566"></i> <i class="dot" style="background:#f7c600"></i> <i class="dot" style="background:#e8a100"></i></li>
+      <li><strong>Saant</strong>Saturday, 23 January, 10 a.m.</li>
+      <li><strong>Doli</strong>Sunday, 24 January, 6 a.m.</li>
+    </ul>
+    <div class="btns"><a class="btn main" href="https://www.google.com/maps/search/?api=1&query=Forest+Office+Katra" target="_blank" rel="noopener">Directions to our residence</a></div>
+  </section>
+
+  <section class="card">
+    <h2>R.S.V.P.</h2>
+    <p>Smt. Vijay Lakshmi &amp; Sh. Ravinder Kumar<br>Smt. Urvashi &amp; Sh. Vidya Sagar</p>
+    <div class="btns">
+      <a class="btn" href="tel:+919796639475">Call 97966-39475</a>
+      <a class="btn" href="tel:+919419976940">Call 94199-76940</a>
+      <a class="btn" href="tel:+919541746008">Call 95417-46008</a>
+      <a class="btn main" href="https://wa.me/919796639475?text=RSVP%20for%20Armanika%20%26%20Mohit's%20wedding" target="_blank" rel="noopener">RSVP on WhatsApp</a>
+    </div>
   </section>
 
   <footer>
-    <svg class="orn" viewBox="0 0 300 18" aria-hidden="true"><path d="M0 9h112M188 9h112" stroke="#b8862b" stroke-width="1.4"/><path d="M150 2l7 7-7 7-7-7z" fill="#d9ad55"/></svg>
-    <p>We look forward to celebrating these moments with you.</p>
+    <h2 class="gold">With compliments from</h2>
+    <p>Nanke &amp; Dadke</p>
+    <h2 class="gold">Special invitation from</h2>
+    <p>Satvat, Sushil, Sanidhya, Gourav,<br>Aditya, Achintya &amp; Shivam</p>
   </footer>
 </main>
 <script>
-(function(){
-  const cover=document.getElementById('cover');
-  document.getElementById('openBtn').addEventListener('click',function(){
-    cover.classList.add('open');
-    window.scrollTo({top:0,behavior:'smooth'});
-  });
-})();
+document.getElementById('openBtn').onclick=function(){document.getElementById('cover').classList.add('open');window.scrollTo(0,0)};
+var target=new Date('2027-01-23T20:00:00+05:30').getTime();
+function tick(){var t=Math.max(0,target-Date.now()),v={d:t/864e5,h:t%864e5/36e5,m:t%36e5/6e4,s:t%6e4/1e3};for(var k in v)document.getElementById(k).textContent=Math.floor(v[k])}
+tick();setInterval(tick,1000);
 </script>
 </body>
 </html>

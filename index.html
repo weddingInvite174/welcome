@@ -61,6 +61,11 @@ li strong{display:block;font:600 1.4rem "Cormorant Garamond",serif}
   </header>
 
   <section class="card">
+    <h2>Save the date</h2>
+    <video id="vid" controls playsinline preload="metadata" src="invite.mp4" poster="poster.jpg" style="display:block;margin:1rem auto 0;width:100%;max-width:20rem;aspect-ratio:9/16;border:3px solid #c99a3b;border-radius:999px 999px 16px 16px"></video>
+  </section>
+
+  <section class="card">
     <h2>Reception of Barat</h2>
     <p class="big gold serif">Saturday, 23 January 2027, 8 p.m.</p>
     <p><b>Ramada by Wyndham</b><br>Railway Road, Katra</p>
@@ -74,7 +79,7 @@ li strong{display:block;font:600 1.4rem "Cormorant Garamond",serif}
 
   <section class="card">
     <h2>Golden Moments</h2>
-    <p>At our residence<br>Ward No. 5, Near Forest Office, Katra</p>
+    <p>At our residence<br><b>Bal Pushp Niwas</b><br>Ward No. 5, Near Forest Office, Katra</p>
     <ul>
       <li><strong>Satsang</strong>Sunday, 17 January, 4 p.m. to 8 p.m.<br>followed by dinner</li>
       <li><strong>Mehandi</strong>Wednesday, 20 January, 6 p.m.<br>Dress code: magenta for women <i class="dot" style="background:#c2187a"></i><br>green for men <i class="dot" style="background:#2e8b57"></i></li>
@@ -82,7 +87,7 @@ li strong{display:block;font:600 1.4rem "Cormorant Garamond",serif}
       <li><strong>Saant</strong>Saturday, 23 January, 10 a.m.</li>
       <li><strong>Doli</strong>Sunday, 24 January, 6 a.m.</li>
     </ul>
-    <div class="btns"><a class="btn main" href="https://maps.app.goo.gl/BY2Hyf9BfAaHtLy78" rel="noopener">Directions to our residence</a></div>
+    <div class="btns"><a class="btn main" href="https://www.google.com/maps/search/?api=1&query=Bal+Pushp+Niwas+Ward+No+5+Near+Forest+Office+Katra" target="_blank" rel="noopener">Directions to our residence</a></div>
   </section>
 
   <section class="card">
@@ -104,7 +109,7 @@ li strong{display:block;font:600 1.4rem "Cormorant Garamond",serif}
   </footer>
 </main>
 <script>
-document.getElementById('openBtn').onclick=function(){document.getElementById('cover').classList.add('open');window.scrollTo(0,0)};
+document.getElementById('openBtn').onclick=function(){document.getElementById('cover').classList.add('open');window.scrollTo(0,0);};
 var target=new Date('2027-01-23T20:00:00+05:30').getTime();
 function tick(){var t=Math.max(0,target-Date.now()),v={d:t/864e5,h:t%864e5/36e5,m:t%36e5/6e4,s:t%6e4/1e3};for(var k in v)document.getElementById(k).textContent=Math.floor(v[k])}
 tick();setInterval(tick,1000);
